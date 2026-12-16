@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#063c35">
+<title>Lota Navideña UVM · Universidad Viña del Mar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 45'%3E%3Cpath fill='%23efbb56' d='M14 0h12v10H14z'/%3E%3Ccircle cx='20' cy='24' r='20' fill='%23ce2432'/%3E%3Ccircle cx='20' cy='24' r='13' fill='%23fff8d9'/%3E%3Ctext x='20' y='31' font-family='sans-serif' font-size='20' text-anchor='middle' font-weight='bold' fill='%23034639'%3E7%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--green:#064738;--red:#c31e33;--ivory:#fff9e8;--gold:#ffd780;--u:min(0.081vw,0.122vh,1.68px);font-size:calc(16 * var(--u));font-family:"Avenir Next","Segoe UI",Arial,sans-serif;color:var(--ivory);font-weight:600;background:#042d2d}
+body{margin:0;min-height:100svh;display:grid;place-items:center;isolation:isolate;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:none;display:inline-flex;align-items:center;justify-content:center;gap:.52em;font-weight:700;padding:0;transition:transform .15s,background-color .18s,filter .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-.09rem)}
+button:active:not(:disabled){transform:translateY(.1rem)}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #efad29;outline-offset:3px}
+.icon{width:1.29em;height:1.29em;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+#snow{z-index:-1}
+#app{width:69rem;padding:1.4rem 0 2.5rem}
+header,nav,.brand,.row,.actions,.footer,.recent,.split,.tools,.tally{display:flex;align-items:center}
+header,.split,.recent,.footer{justify-content:space-between}
+header{height:8.1rem;position:relative;margin-bottom:1.03rem;padding:.9rem .15rem 0}
+.brand{gap:.75rem;text-shadow:0 2px 6px #00342e;line-height:1.09;font-size:.81rem;letter-spacing:.015em}
+.brand b{font:1000 2.18rem/1 Arial,sans-serif;letter-spacing:-.08em;color:white}
+.brand span{border-left:1px solid #fff9;padding-left:.75rem}
+h1{margin:0;position:absolute;left:50%;top:50%;width:31rem;transform:translate(-50%,-42%) rotate(-3deg);pointer-events:none;filter:drop-shadow(0 .22rem 0 #461e19aa) drop-shadow(0 .4rem .3rem #00252155)}
+h1 svg{display:block;overflow:visible}
+.tools{gap:.6rem}
+.round{border-radius:50%;width:2.85rem;height:2.85rem;border:1px solid #e9fbe55c;background:#063631bf;color:#fffbe8;font-size:1.08rem;box-shadow:0 .2rem .45rem #001b1a33}
+.round:hover,.actions button:hover,.footbtn:hover{background:#236456}
+main{display:grid;grid-template-columns:26rem 1fr;gap:1.23rem}
+.panel{height:32rem;border-radius:1.65rem;position:relative;box-shadow:0 .65rem 1.8rem #001c22a8,0 .18rem .12rem #002a25}
+#stage{display:flex;align-items:center;flex-direction:column;overflow:hidden;border:.13rem solid #e6bc70;background:radial-gradient(ellipse at 50% 43%,#248465 1%,#07604d 43%,#014436 80%);padding:1.6rem 1.85rem 1.24rem;box-shadow:inset 0 0 0 .24rem #005044,inset 0 0 0 .31rem #ffdb884d,0 .65rem 1.8rem #001c22a8}
+.over{color:var(--gold);text-transform:uppercase;font-size:.86rem;letter-spacing:.16em;font-weight:750;display:flex;align-items:center;gap:.8rem;z-index:1}
+.over:before,.over:after{content:"";width:2.45rem;height:1px;background:linear-gradient(90deg,transparent,#efd291)}
+.over:after{transform:rotate(180deg)}
+#display{position:relative;flex:1;width:100%;display:grid;place-items:center;padding-top:.92rem;isolation:isolate}
+#display:before{content:"";position:absolute;width:125%;aspect-ratio:1;background:repeating-conic-gradient(#fbffbd18 0deg 9deg,transparent 9deg 18deg);-webkit-mask-image:radial-gradient(black 22%,transparent 63%);mask-image:radial-gradient(black 22%,transparent 63%);z-index:-1}
+#display:after{content:"";position:absolute;bottom:.95rem;width:12.4rem;height:1.4rem;border-radius:50%;background:radial-gradient(ellipse,#002925bc,transparent 70%);z-index:-1}
+#ornament{width:15.35rem;height:15.35rem;position:relative;display:grid;place-items:center;filter:drop-shadow(0 .5rem .38rem #0028236b)}
+#orb{border-radius:50%;width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(ellipse 22% 10% at 29% 10%,#fff9,transparent),radial-gradient(ellipse 8% 18% at 92% 54%,#ffb57659,transparent),radial-gradient(circle at 41% 32%,#ff8772 4%,#fb3337 44%,#c90720 62%,#840619 78%,#c92425);box-shadow:inset .16rem .17rem .35rem #fff3bd9e,inset -.25rem -.25rem .5rem #5a001299,inset 0 -.7rem .4rem #f87c524f}
+#orb:before{content:"";position:absolute;inset:9.2%;border:.14rem solid #ffce6a;border-radius:50%;box-shadow:0 .1rem .1rem #9d1214,inset 0 .11rem .16rem #9d1214}
+#number{width:76%;height:76%;border-radius:50%;display:grid;place-items:center;font:900 7.95rem/1 "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;letter-spacing:-.065em;padding-right:.065em;color:#063f36;text-shadow:0 .12rem .04rem white;background:radial-gradient(circle at 41% 30%,#fff 3%,#fffcf2 44%,#ffecbe 85%);box-shadow:inset 0 -.23rem .47rem #a7712a57,0 .14rem .26rem #6d070a66}
+#number.empty{font-family:Georgia,serif;color:#b0212a;font-size:8.45rem;font-weight:bold;padding-bottom:.45rem}
+.cap{position:absolute;top:-1.7rem;width:4.15rem;z-index:-1}
+.spark{position:absolute;animation:wink 3s infinite ease-in-out;pointer-events:none}
+@keyframes wink{50%{opacity:.38;scale:.73}}
+.spin{animation:pop .57s ease-in-out}
+@keyframes pop{0%{transform:scale(1)}35%{transform:translateY(-.5rem) rotate(-16deg) scale(.67)}75%{transform:rotate(6deg) scale(1.1)}100%{transform:none}}
+.cta{display:flex;position:relative;width:100%;height:4.14rem;border-radius:1.12rem;background:linear-gradient(#fa4947,#d31c2d 78%);border:.1rem solid #ff8070;box-shadow:inset 0 .1rem .07rem #ffb09b,0 .25rem 0 #951123,0 .49rem .68rem #002d2e85;color:white;font-size:1.39rem;font-weight:750;letter-spacing:-.02em;text-shadow:0 1px 2px #990522}
+.cta .icon{width:1.22em;stroke-width:2.25}
+kbd{border:1px solid #fff8;border-radius:.38rem;font:600 .68rem/1.6 "Avenir Next",Arial,sans-serif;padding:.02rem .43rem;color:white;margin-left:.22rem;text-shadow:none}
+.actions{justify-content:center;width:100%;margin-top:1.18rem;gap:.5rem}
+.actions button{flex:1;min-height:2.26rem;border-radius:.66rem;font-size:.98rem}
+.actions i{width:1px;height:1.15rem;background:#fff4}
+#board{padding:1.35rem 1.52rem 1.1rem;background:linear-gradient(120deg,#fffdf4,#fff7e6);color:var(--green);border:.14rem solid #efcb8f;display:flex;flex-direction:column}
+h2,h3,p{margin:0}
+h2{font-size:1.52rem;font-weight:750;letter-spacing:-.045em}
+.row{gap:.63rem}
+.row>.icon{width:1.48rem;height:1.48rem}
+.tally{font-size:.92rem;gap:.38rem;color:#48655b}
+.tally strong{font-weight:750;font-size:1.1rem;color:var(--green)}
+.track{height:.27rem;border-radius:1rem;background:#e9e4d5;margin:.82rem 0 1.05rem;overflow:hidden}
+#progress{height:100%;width:0;background:#098864;border-radius:inherit;transition:width .3s}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(9,1fr);gap:.36rem .46rem;flex:1;min-height:0}
+.cell{display:grid;place-items:center;background:#f1eee2;border:1px solid #e9e3d2;border-radius:.58rem;color:#31574e;font:700 1.27rem/1 "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 .08rem 0 #ddd6c7}
+.cell.hit{color:#fff;background:#08745a;border-color:#05634c;box-shadow:0 .08rem 0 #004733}
+.cell.latest,.mini.latest{color:white;background:linear-gradient(#ed4146,#bb132a);border-color:#be1b29;box-shadow:0 .09rem 0 #911528,0 0 0 .115rem #ffc167}
+.recent{border-top:1px solid #e8deca;margin-top:1.05rem;padding-top:.94rem;gap:.6rem;font-size:.95rem;white-space:nowrap}
+#last{display:flex;gap:.48rem;align-items:center}
+.mini{border-radius:50%;display:grid;place-items:center;width:2.2rem;height:2.2rem;background:#087258;color:white;line-height:1;font-weight:750;font-size:1.04rem}
+.mini.blank{border:1.5px dashed #c9c3b1;background:transparent;color:#b8b5a6;font-weight:500}
+.link{color:#08614f;font-size:.92rem;min-height:2rem}
+.link:hover{text-decoration:underline}
+.footer{padding:.1rem .1rem 0;margin-top:1.17rem;gap:.75rem;justify-content:center}
+.footbtn{background:#043e37ed;border:1px solid #c3e4c969;box-shadow:0 .2rem .45rem #001b1a33;border-radius:2rem;min-height:2.92rem;padding:.1rem 1.26rem;color:#fffbec;font-size:.94rem}
+.footbtn .icon{color:#ffe6a2}
+.footbtn.live{background:#a81b31;border-color:#ffba73}
+#toast{position:fixed;z-index:5;bottom:1.1rem;left:50%;transform:translateX(-50%);background:#fff9e7;color:var(--green);border-radius:1rem;box-shadow:0 4px 20px #05271d55;padding:.82rem 1.25rem;display:flex;gap:1rem;align-items:center;font-size:max(14px,.95rem);max-width:94%;width:max-content}
+[hidden],#paper{display:none!important}
+dialog{margin:auto;border:2px solid #e3bb71;border-radius:24px;color:var(--green);background:#fffaf0;box-shadow:0 1.4rem 4rem #00191dcc;padding:1.45em;width:min(94vw,30em);max-height:90svh;font-size:clamp(16px,1rem,22px)}
+dialog::backdrop{background:#001e20ad;backdrop-filter:blur(5px)}
+dialog h2{font-size:1.42em}
+dialog p,dialog small{line-height:1.48;color:#4a675d;font-weight:500}
+dialog .split{gap:.6em}#inside{grid-template-columns:minmax(0,1fr)}
+#inside{margin-top:1.05em;display:grid;gap:1em}
+dialog .close{padding:.42em;border-radius:100%;background:#e7e9db}
+dialog label{min-width:0;display:grid;gap:.45em;font-weight:700}
+dialog button:not(.close),input,select,textarea{border-radius:.75em;min-height:2.9em;padding:.6em .84em;border:1px solid #ccd4c6}
+input,select,textarea{max-width:100%;width:100%;min-width:0;background:white;font-size:1em}
+input[type=checkbox]{width:1.38em;height:1.38em;min-height:0;accent-color:#066348;cursor:pointer}
+input[type=range]{accent-color:#066348;min-height:1.5em;padding:0}
+dialog .primary,dialog .danger{background:#06634f;color:white;border:0!important}
+dialog .danger{background:#bb2036}
+dialog .split>*:not(.close):not(input){flex:1}
+dialog .split button{font-size:.94em}
+dialog .error{color:#a0182a;font-weight:700}
+dialog .good{color:#006c48;font-weight:700}
+dialog p:empty{display:none}
+#history{display:flex;gap:.5em;flex-wrap:wrap;max-height:44vh;overflow:auto;padding:.15em}
+#history button{font-size:1.03em;position:relative;display:grid;gap:.12em;min-width:3.3em;flex:1;padding:.35em .6em}
+#history button small{font-size:.65em}
+#history button:last-child{background:var(--red);color:white}
+#history button:last-child small{color:white}
+#history button:hover{border-color:#17644a}
+details{line-height:1.55;font-size:.92em}
+summary{cursor:pointer;font-weight:bold}
+#celebrate{text-align:center;overflow:hidden}
+#celebrate h2{font:italic bold 2.5em Georgia;color:var(--red)}
+#celebrate .icon{width:5em;height:5em;stroke:#b77a15;margin:.8em 0}
+#confetti{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@media(max-aspect-ratio:11/10),(max-width:760px),(max-height:520px){
+:root{--u:min(.081vw,1px)}
+body{align-items:start}#app{margin-top:3vh}
+}
+@media(max-width:760px){
+:root{font-size:clamp(12px,3.48vw,17px)}
+#app{width:min(95%,32rem);padding:0 0 2rem;margin-top:0}
+header{height:8.7rem;align-items:flex-start;padding-top:1.25rem;margin-bottom:.65rem}
+.brand b{font-size:1.75rem}.brand{font-size:.71rem}
+.tools{gap:.38rem}.round{width:2.6rem;height:2.6rem}
+h1{width:23.2rem;top:64%}
+main{display:flex;flex-direction:column;gap:.88rem}
+.panel{border-radius:1.28rem}
+#stage{height:14rem;display:grid;grid-template-columns:46% 54%;grid-template-rows:3.6rem 5.2rem 3.6rem;padding:.58rem .7rem .58rem .2rem}
+.over{grid-column:2;justify-self:center;font-size:.74rem;gap:0;align-self:end;margin-bottom:.25rem}
+.over:before,.over:after,#draw kbd{display:none}
+#display{grid-area:1/1/4/2;height:100%;padding-top:1.25rem}
+#display:after{bottom:0;width:8rem}
+#ornament{width:10.25rem;height:10.25rem}.cap{width:3.05rem;top:-1.23rem}
+#number,#number.empty{font-size:5.3rem}
+.cta{font-size:1.15rem;height:3.8rem;gap:.43rem}
+.actions{margin:0;gap:.2rem;align-self:start}
+.actions button{font-size:.83rem;flex-direction:column;gap:.2rem;min-height:3.1rem}
+#board{height:29.5rem;padding:.86rem .7rem}
+#grid{gap:.33rem .24rem}
+.cell{border-radius:.44rem;font-size:1.08rem}
+.track{margin:.58rem 0 .73rem}
+.recent{font-size:.85rem;gap:.2rem;margin-top:.8rem;padding-top:.75rem}
+.mini{width:1.85rem;height:1.85rem;font-size:.88rem}
+#last{gap:.25rem}.link{font-size:.84rem;gap:.27rem}
+.footer{flex-wrap:wrap;gap:.6rem;margin-top:.92rem}
+.footbtn{font-size:.94rem;min-height:3.1rem;padding:0 .92rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+body{display:block;min-height:0;background:white;color:#103c33}html{background:white}
+body>*:not(#paper){display:none!important}body #paper{display:block!important}.ticket:last-child{break-after:auto}
+.ticket{border:.55mm solid #10473a;border-radius:3mm;margin:0 0 5mm;padding:3mm;break-inside:avoid;page-break-inside:avoid}
+.ticket:nth-child(4n){break-after:page}
+.ticket div{font:bold 13pt Arial;margin-bottom:2mm;display:flex;justify-content:space-between}
+.ticket table{border-collapse:collapse;width:100%;table-layout:fixed}
+.ticket td{font:bold 21pt Arial;border:1px solid #40665a;text-align:center;height:14.7mm}
+.ticket td:empty{background:#d3e7dd;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas><canvas id="snow" aria-hidden="true"></canvas>
+<div id="app">
+<header>
+<div class="brand"><b>UVM</b><span>Universidad<br>Viña del Mar</span></div>
+<h1 aria-label="Lota Navideña">
+<svg viewBox="0 0 500 102" aria-hidden="true">
+<defs>
+<g id="a"><path d="M29 41C21 25 1 45 2 61C3 77 20 66 29 39L24 60Q21 78 41 57"/></g>
+<g id="title" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M6 40C-3 27 26 9 40 9C62 9 45 35 22 38M40 12C25 21 29 75 6 74C-6 73 5 60 26 69C53 83 82 92 108 78"/>
+<path d="M79 38C62 26 43 63 58 68C73 74 88 41 76 39Q78 53 98 40M90 36L120 32M110 16L94 57Q90 81 116 56"/>
+<use href="#a" x="115"/>
+<path d="M179 68Q173 81 173 69L197 14C197 9 194 8 189 10C178 13 169 26 170 35M197 14Q202 15 212 69Q216 77 231 27C236 13 242 6 251 9"/>
+<use href="#a" x="233"/>
+<path d="M282 37L275 59C272 82 294 61 296 36Q290 54 310 44M316 36L308 58Q302 79 328 55M322 19L321 20"/>
+<use href="#a" x="327"/><path d="M353 48L369 8M367 57C399 54 393 23 378 39C361 60 380 87 406 49M402 68L413 36L406 58Q439 11 430 55Q425 80 447 54"/>
+<path d="M414 22C421 10 429 30 438 17" stroke-width="7"/>
+<use href="#a" x="445"/>
+</g>
+<path id="twinkle" d="M0 -15 Q1 -2 10 0Q1 1 0 15 Q-1 1 -10 0 Q-1 -2 0 -15" fill="#ffdf8d"/>
+</defs>
+<use href="#title" stroke="#78212a" stroke-width="16" y="4"/>
+<use href="#title" stroke="#c32e34" stroke-width="15" y="2"/>
+<use href="#title" stroke="#fff7db" stroke-width="10.6"/>
+<path d="M199 91Q270 69 454 85Q298 82 199 96Z" fill="#ffd47b"/>
+<use href="#twinkle" x="-12" y="32"/><use href="#twinkle" transform="translate(-28 57) scale(.53)"/><use href="#twinkle" x="506" y="62"/><use href="#twinkle" transform="translate(519 38) scale(.59)"/>
+<g transform="translate(469 18) rotate(-12)">
+<path d="M-2 4Q-13 6 -21 0Q-18 -8 -29 -16Q-14 -14 -10 -20Q-9 -12 -1 -13Z M4 4Q9 -12 18 -8Q23 -13 29 -11Q24 -4 31 0Q20 -2 18 6Q11 2 4 4" fill="#49ad64" stroke="#0a5435" stroke-width="2"/>
+<path d="M-20 -10L0 3L23 -6" stroke="#b1cf63" stroke-width="2" fill="none"/>
+<g fill="#ed3341" stroke="#8d1426" stroke-width="1.7"><circle cx="-5" cy="3" r="6"/><circle cx="5" cy="2" r="6"/><circle cy="10" r="6"/></g>
+</g>
+</svg>
+</h1>
+<div class="tools">
+<button class="round" id="audio" title="Sonido y voz" aria-label="Sonido y voz" data-i="sound"></button>
+<button class="round" id="full" title="Pantalla completa" aria-label="Pantalla completa" data-i="full"></button>
+<button class="round" id="help" title="Cómo jugar y ajustes" aria-label="Cómo jugar y ajustes" data-i="gear"></button>
+</div>
+</header>
+<main>
+<section id="stage" class="panel" aria-label="Tómbola">
+<div class="over" id="status">Número actual</div>
+<div id="display">
+<div id="ornament">
+<svg class="cap" viewBox="0 0 80 53" aria-hidden="true"><defs><linearGradient id="metal"><stop stop-color="#a0611b"/><stop offset=".23" stop-color="#ffe386"/><stop offset=".44" stop-color="#fff2b5"/><stop offset=".71" stop-color="#d99a32"/><stop offset=".9" stop-color="#ffdf78"/><stop offset="1" stop-color="#8f5517"/></linearGradient></defs>
+<circle cx="40" cy="14" r="11.5" stroke="url(#metal)" stroke-width="4" fill="none"/><rect x="12" y="20" width="56" height="30" rx="6" fill="url(#metal)"/><path stroke="#965d1e" stroke-width="3" opacity=".6" d="M18 27v20m7-20v20m7-20v20m7-20v20m7-20v20m7-20v20m7-20v20"/><rect x="11" y="20" width="58" height="6" rx="3" fill="url(#metal)"/></svg>
+<div id="orb"><div id="number" role="status" class="empty">?</div></div>
+</div>
+</div>
+<button id="draw" class="cta" aria-keyshortcuts="Space" data-i="shuffle"><span>Sacar número</span><kbd>Espacio</kbd></button>
+<div class="actions"><button id="repeat" data-i="sound" aria-keyshortcuts="R">Repetir</button><i></i><button id="undo" data-i="undo">Deshacer</button></div>
+</section>
+<section class="panel" id="board">
+<div class="split"><div class="row"><span data-i="grid" style="display:flex"></span><h2>Tablero</h2></div><div class="tally"><strong id="counter">0 / 90</strong> cantados</div></div>
+<div class="track"><div id="progress"></div></div>
+<div id="grid" aria-label="Tablero del 1 al 90"></div>
+<div class="recent"><strong>Últimos números</strong><div id="last"></div><button id="log" class="link" data-i="history">Historial</button></div>
+</section>
+</main>
+<nav class="footer" aria-label="Controles de partida">
+<button class="footbtn" id="auto" data-i="play">Automático</button>
+<button class="footbtn" id="edit" data-i="pen">Corregir</button>
+<button class="footbtn" id="check" data-i="trophy">Revisar cartón</button>
+<button class="footbtn" id="cards" data-i="ticket">Cartones</button>
+<button class="footbtn" id="new" data-i="reset">Nueva partida</button>
+</nav>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="heading"><div class="split"><h2 id="heading"></h2><button class="close" aria-label="Cerrar" id="close" data-i="close"></button></div><div id="inside"></div></dialog>
+<div id="paper"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), motion=matchMedia('(prefers-reduced-motion: reduce)');
+const paths={
+sound:'M11 4 5 9H2v6h3l6 5z M15 8q4 4 0 8M18 5q7 7 0 14',
+mute:'M11 4 5 9H2v6h3l6 5z M16 9l6 6m0-6-6 6',
+full:'M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5',
+exit:'M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6',
+gear:'M10 2h4l.7 2.5 2 .9 2.4-1.1 2.3 3.4-1.8 2 .3 2.3 2.1 1.4-1.2 3.9-2.8.1-1.5 1.5-.1 2.1-4 1-1.5-2-2.3-.4-2 1.3-3.1-3 1.1-2.4-.8-2L2 12.6 2.4 9l2.3-.9 1.1-1.9-.6-2L8 2.7 10 4z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+shuffle:'M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 5-4m4-5q2-3 5-3h2m-3-3 3 3-3 3',
+undo:'M3 10h11a6 6 0 0 1 0 12h-3M9 4l-6 6 6 6',
+history:'M3 4v6h6M3 10a9 9 0 1 1 .8 6M12 7v5l3 2',
+reset:'M20 5v6h-6m6 0a8.5 8.5 0 1 0-1.3 6',
+pen:'m15 5 4 4M4 16 17 3q1.4-1.4 3 0l1 1q1.4 1.5 0 3L8 20l-6 1zM13 21h8',
+trophy:'M6 3h12v5c0 10-12 10-12 0zM6 5H2c0 4 1 6 5 7m11-7h4c0 4-1 6-5 7m-5 4v5m-5 0h10',
+ticket:'M2 5h20v4a3 3 0 1 0 0 6v4H2v-4a3 3 0 0 0 0-6zM15 5v2m0 4v2m0 4v2',
+play:'M6 4v16l14-8z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',close:'M6 6l12 12M6 18 18 6'};
+const ico=k=>'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',ico(el.dataset.i)));
+[[6,32,1.45],[15,17,.75],[3,69,.88],[13,77,1.5],[89,28,1.45],[94,60,1],[85,74,.73],[76,14,.75],[17,54,.54],[82,52,.52]].forEach(([x,y,s],i)=>{
+ $('display').insertAdjacentHTML('beforeend','<svg class="spark" aria-hidden="true" style="left:'+x+'%;top:'+y+'%;width:'+s+'rem;animation-delay:-'+i*.42+'s" viewBox="-11 -16 22 32"><use href="#twinkle"/></svg>');
+});
+// Winter landscape. Scenery has a separate seed and never participates in the draw.
+const TAU=Math.PI*2;
+function fit(canvas,w,h){
+ const d=Math.min(devicePixelRatio||1,2);
+ canvas.width=w*d;canvas.height=h*d;
+ const c=canvas.getContext('2d');c.scale(d,d);return c;
+}
+function scenery(){
+ let w=innerWidth,h=innerHeight,c=fit($('scene'),w,h),seed=177;
+ const r=()=>((seed=(seed*16807)%2147483647)/2147483647);
+ const Y=h/850,X=w/1450,S=Math.min(X,Y),pi=Math.PI;
+ function dot(x,y,rad,col){c.fillStyle=col;c.beginPath();c.arc(x,y,rad,0,TAU);c.fill()}
+ function glow(x,y,rad,col){let g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(x,y,rad,g)}
+ function polygon(pts,col){c.fillStyle=col;c.beginPath();pts.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fill()}
+ function stroke(col,l){c.strokeStyle=col;c.lineWidth=l;c.stroke()}
+ let sky=c.createLinearGradient(0,0,0,h);['#022523','#06483f','#1c7062','#599892','#a9cebf'].forEach((col,i)=>sky.addColorStop(i/4,col));c.fillStyle=sky;c.fillRect(0,0,w,h);
+ glow(.48*w,.26*h,w*.63,'#188e71a1');
+ for(let i=0;i<w*h/2700;i++){let x=r()*w,y=r()*h,z=r();dot(x,y,z*1.75+.3,'#eafff4a9');if(z>.968)glow(x,y,13,'#fff5a649')}
+ function fir(x,y,t,base,shade,snow,decor){
+  c.save();c.translate(x,y);c.scale(t/100,t/100);c.fillStyle=base;c.fillRect(-2,-90,4,90);
+  for(let j=6;j>=0;j--){
+   let b=-82+j*12,d=6+3.2*j;
+   for(let sign of [-1,1]){
+    c.save();c.scale(sign,1);
+    let p=[[0,b-21],[d*.39,b-11],[d*.72,b-5],[d*.62,b-5],[d,b],[d*.58,b-.3],[d*.64,b+2],[d*.27,b+1],[0,b+5]];
+    polygon(p,sign<0?shade:base);
+    if(snow)polygon([p[0],p[1],[d*.82,b-4],[d*.59,b-5],[d*.94,b-1],[d*.56,b-2],[d*.37,b-1],[d*.2,b-4],[0,b-3]],snow);
+    if(decor&&j>0){let a=d*(.2+r()*.6);glow(a,b-.4,4,'#ffe38fab');dot(a,b-.4,.65,j%3?'#ffe89f':'#ff7468')}
+    c.restore();
+   }
+  }
+  c.restore();
+ }
+ for(let j=0;j<3;j++){
+  let bg=['#35766d','#225f59','#104f49'][j];
+  for(let x=-20;x<w+30;x+=9+r()*15)fir(x,h*(.82+.05*j),(.13+r()*.24)*h,bg,bg,null,false);
+ }
+ function drift(y,col,amp){c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+4;x+=4)c.lineTo(x,y*h+Math.sin(7*x/w+y*74)*amp*Y+Math.cos(x*13/w)*amp*.4*Y);c.lineTo(w,h);c.fillStyle=col;c.fill()}
+ drift(.82,'#80b5a9',27);
+ function cabin(x,y,a){
+  c.save();c.translate(x,y);c.scale(a,a);
+  c.fillStyle='#163e38';c.fillRect(-36,-35,78,36);c.fillRect(22,-66,9,26);
+  polygon([[-36,-35],[-12,-61],[11,-35]],'#1b4134');
+  polygon([[-14,-64],[22,-64],[50,-31],[8,-31]],'#3e7067');
+  polygon([[-46,-34],[-14,-70],[22,-70],[51,-37],[10,-37],[-13,-61],[-42,-28]],'#d9f4e5');
+  for(let dx of [-24,-7,18,31]){glow(dx,-19,19,'#ffb641ab');c.fillStyle='#ffd77b';c.fillRect(dx-3,-25,7,12);c.fillStyle='#79532b';c.fillRect(dx,-25,1,12);c.fillRect(dx-3,-20,7,1)}
+  c.restore();
+ }
+ for(let n=0;n<2;n++){c.save();if(n){c.translate(w,0);c.scale(-1,1)}
+  for(let j=0;j<5;j++)cabin((.09+j*.075)*w,(.89+.03*Math.cos(j))*h,S*(.67+r()*.51));
+  fir(w*.068,h*.895,h*.39,'#07433b','#0a5145','#9ccac0',true);
+  fir(w*.019,h*.94,h*(n?.64:.57),'#05362f','#06453a','#c3e4d6',true);
+  fir(w*.115,h*.97,h*.26,'#0b5043','#136451','#ccedde',true);
+  c.restore()
+ }
+ drift(.928,'#a5cfc7',24);drift(.964,'#d3ece0',20);
+ for(let j=0;j<48;j++)dot(r()*w,h*(.93+.07*r()),2.6*S*r(),'#fff9');
+ // Two swags of hand-drawn warm fairy lights.
+ for(let side=0;side<2;side++){
+  c.save();if(side){c.translate(w,0);c.scale(-1,1)}
+  let L=w*(w<760?.45:.365),t=Math.max(.45,S);
+  const hang=k=>t*(-9+32*Math.sin(k*pi)+4*Math.cos(k*pi)-13*k);
+  c.beginPath();for(let x=0;x<=L;x+=2)c.lineTo(x,hang(x/L));stroke('#001f1b',3*t);
+  let count=Math.max(6,Math.round(L/(40*t)));
+  for(let i=0;i<count;i++){
+   let k=(i+.5)/count,x=L*k,y=hang(k);
+   c.save();c.translate(x,y);c.scale(t,t);c.rotate(-.36+r()*.72);
+   c.fillStyle='#0b251a';c.fillRect(-3,0,6,8);
+   glow(0,12,27,'#ffad1ca1');glow(0,12,13,'#ffbf3a');
+   c.beginPath();c.ellipse(0,12,4.2,7,0,0,TAU);c.fillStyle=i%3===0?'#ffbf50':'#ffe294';c.fill();dot(-.6,11.5,2.85,'#fffeda');c.restore();
+  }
+  c.restore()
+ }
+}
+let snowFrame;
+function winter(){
+ scenery();cancelAnimationFrame(snowFrame);
+ let w=innerWidth,h=innerHeight,c=fit($('snow'),w,h);
+ let flakes=Array.from({length:Math.min(110,w/14)},()=>[Math.random()*w,Math.random()*h,Math.random()*2.5+.55]);
+ function fall(time){
+  c.clearRect(0,0,w,h);c.fillStyle='#fff9';
+  for(let p of flakes){p[1]=(p[1]+.14*p[2])%(h+6);c.beginPath();c.arc(p[0]+Math.sin(time/2400+p[1]*.004)*11,p[1],p[2],0,TAU);c.fill()}
+  if(!motion.matches)snowFrame=requestAnimationFrame(fall)
+ }
+ fall(0)
+}
+window.addEventListener('resize',winter);motion.addEventListener('change',winter);winter();
+// Pure draw and card logic
+const balls=Array.from({length:90},(_,i)=>i+1);
+function pick(n){
+ if(!Number.isInteger(n)||n<1)throw Error('No quedan números');
+ const max=4294967296-4294967296%n,buf=new Uint32Array(1);
+ do{crypto.getRandomValues(buf)}while(buf[0]>=max);
+ return buf[0]%n;
+}
+function valid(a){return Array.isArray(a)&&new Set(a).size===a.length&&a.every(n=>balls.includes(n))}
+function next(a){let free=balls.filter(n=>!a.includes(n));return free.length?free[pick(free.length)]:null}
+function change(a,pos,n){
+ if(pos<0||pos>a.length||!Number.isInteger(pos))return null;
+ let b=a.slice();if(n===null)b.splice(pos,1);else b[pos]=n;
+ return valid(b)?b:null
+}
+function shuffled(a){
+ a=a.slice();for(let i=a.length-1;i>0;i--){const j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a
+}
+function card(){
+ let rows;
+ do{rows=Array.from({length:3},()=>shuffled([0,1,2,3,4,5,6,7,8]).slice(0,5))}
+ while(new Set(rows.flat()).size!==9);
+ const out=rows.map(()=>Array(9).fill(''));
+ for(let j=0;j<9;j++){
+  let vals=shuffled(balls.filter(n=>Math.min(8,Math.floor(n/10))===j)).slice(0,rows.filter(r=>r.includes(j)).length).sort((a,b)=>a-b);
+  rows.forEach((r,i)=>{if(r.includes(j))out[i][j]=vals.shift()})
+ }
+ return out
+}
+function verify(raw,count,a){
+ let values=raw.trim().split(/[,\s;]+/).map(Number);
+ if(!valid(values)||values.length!==count)return 'Ingresa '+count+' números distintos del 1 al 90.';
+ let missing=values.filter(x=>!a.includes(x));
+ return missing.length?'Aún no han salido estos números → '+missing.join(', '):'';
+}
+// Local game state
+const key='lota-uvm.game.1',settingsKey='lota-uvm.prefs.1';
+let list=[],backup=null,events=[],busy=false,timer=0,notifyTimer,stored=true;
+let prefs={voice:true,fx:true,volume:80,voiceID:'',dichos:false,seconds:8};
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&valid(saved.list)){
+  list=saved.list;
+  if(valid(saved.backup))backup=saved.backup;
+  if(Array.isArray(saved.events))events=saved.events.filter(e=>typeof e==='string').slice(-100)
+ }
+ Object.assign(prefs,JSON.parse(localStorage.getItem(settingsKey))||{});
+}catch{stored=false}
+function current(){
+ try{
+  const previous=JSON.parse(localStorage.getItem(key));
+  if(previous && valid(previous.list) && previous.list.join()!==list.join()){
+   syncState(previous);return false
+  }
+ }catch{}
+ return true
+}
+function save(){
+ try{
+  localStorage.setItem(key,JSON.stringify({list,backup,events}));
+  localStorage.setItem(settingsKey,JSON.stringify(prefs));stored=true
+ }catch{stored=false}
+}
+function record(msg){
+ events.push(new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+msg);
+ events=events.slice(-100)
+}
+const modal=$('modal');
+function notice(msg,restore=false){
+ clearTimeout(notifyTimer);let t=$('toast');t.hidden=false;t.textContent=msg;
+ if(restore){let b=document.createElement('button');b.className='link';b.textContent='Restaurar';b.onclick=restoreLast;t.append(b)}
+ notifyTimer=setTimeout(()=>t.hidden=true,restore?8500:3900)
+}
+function openBox(title,html){
+ pause();silence();$('toast').hidden=true;
+ $('heading').textContent=title;$('inside').innerHTML=html;
+ if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+$('close').onclick=()=>modal.close();
+modal.addEventListener('close',()=>{silence();if($('confetti'))$('confetti').remove()});
+modal.addEventListener('click',e=>{if(e.target===modal){let b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}});
+// Bell partials, wood tumbler and a stereo festive cadence
+let context,master;
+const synth=window.speechSynthesis;
+function initAudio(){
+ try{
+  if(!context){context=new (window.AudioContext||window.webkitAudioContext)();master=context.createGain();
+   const limiter=context.createDynamicsCompressor();limiter.threshold.value=-12;limiter.ratio.value=6;master.connect(limiter);limiter.connect(context.destination)}
+  if(context.state==='suspended')context.resume();
+  master.gain.value=prefs.volume/100
+ }catch{}
+}
+function tone(freq,offset,duration,level,pan=0,fall=0){
+ if(!context||!prefs.fx||!master||!context.createStereoPanner)return;
+ const t=context.currentTime+offset,o=context.createOscillator(),env=context.createGain(),lr=context.createStereoPanner();
+ lr.pan.value=pan;o.frequency.setValueAtTime(freq,t);
+ if(fall)o.frequency.exponentialRampToValueAtTime(freq*fall,t+duration);
+ env.gain.setValueAtTime(.00001,t);env.gain.exponentialRampToValueAtTime(level,t+.006);env.gain.exponentialRampToValueAtTime(.00001,t+duration);
+ o.connect(env);env.connect(lr);lr.connect(master);o.start(t);o.stop(t+duration+.02)
+}
+function bell(f,t=0,v=.16,p=0){
+ [[1,1.38,1],[2.01,.95,.31],[2.997,.46,.13],[4.12,.3,.075],[5.43,.18,.038]].forEach(([k,d,a])=>tone(f*k,t,d,v*a,p));
+ tone(f,.098+t,1,.15*v,-p)
+}
+function roll(){
+ [0,.047,.1,.16,.24,.33].forEach((t,i)=>{tone(390+i*36,t,.085,.085,i%2?.25:-.25,.4);tone(850+i*60,t,.042,.04,0,.68)});
+ bell(784,.38,.13,-.2);bell(1046.5,.5,.13,.2)
+}
+function fanfare(){[523.25,659.25,784,1046.5,784,1046.5,1318.51,1568].forEach((f,i)=>{bell(f,i*.145,.18,i%2?.3:-.3);if(!(i%3))bell(f/2,i*.145,.13)})}
+const sayings={1:'El uno, solito',2:'El dos, el patito',5:'El cinco, una mano',7:'El siete, de la suerte',11:'El once, los palitos',12:'El doce, la docena',13:'El trece, de buena suerte',15:'El quince, la niña bonita',18:'El dieciocho, las fiestas patrias',22:'El veintidós, los dos patitos',24:'El veinticuatro, Nochebuena',25:'El veinticinco, Navidad',31:'El treinta y uno, fin de año',33:'El treinta y tres, la edad de Cristo',44:'El cuarenta y cuatro, las dos sillas',60:'El sesenta, una hora',77:'El setenta y siete, las dos hachas',88:'El ochenta y ocho, los anteojos',90:'El noventa, el mayor de todos'};
+function voices(){
+ return (synth?.getVoices()||[]).filter(v=>/^es\b/i.test(v.lang.replace('_','-'))).sort((a,b)=>rank(a)-rank(b))
+}
+function rank(v){return /es[-_]CL/i.test(v.lang)?0:/es[-_]MX/i.test(v.lang)?1:/es[-_]ES/i.test(v.lang)?3:2}
+function silence(){synth?.cancel()}
+function say(n,force=false,prefix=''){
+ if(!prefs.voice&&!force)return;
+ if(!synth||!window.SpeechSynthesisUtterance){notice('Voz no disponible. Puedes cantar el número en pantalla.');return}
+ silence();
+ const vs=voices(),v=vs.find(x=>x.voiceURI===prefs.voiceID)||vs[0];
+ let phrase=typeof n==='string'?n:(prefs.dichos&&sayings[n])||'Número '+n;
+ const u=new SpeechSynthesisUtterance(prefix+phrase);
+ if(v)u.voice=v;
+ u.lang=v?.lang||'es-CL';u.rate=.93;u.volume=prefs.volume/100;
+ u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error)){
+  if($('testResult'))$('testResult').textContent='No se oyó el canto. Prueba con otra voz en español.';
+  else notice('Voz no disponible. Revisa el idioma en Sonido y voz.')
+ }};
+ synth.speak(u)
+}
+voices();
+function sound(){
+ openBox('Sonido y voz','<label class="split">Cantar cada número<input id="voice" type="checkbox"></label><label>Voz en español<select id="voiceID"></select></label><label class="split">Dichos de la lota<input type="checkbox" id="dichos"></label><label class="split">Tómbola y campanillas<input type="checkbox" id="fx"></label><label>Volumen<input type="range" id="vol" min="0" max="100"></label><button id="test" class="primary">Probar sonido y canto</button><p id="testResult"></p><small>La voz automática prioriza el español de Chile. Desactiva el canto para animar tú la partida. Los cambios se guardan al instante.</small>');
+ function options(){
+  if(!$('voiceID'))return;
+  let vs=voices();$('voiceID').replaceChildren(new Option('Automática'+(vs.length?' · '+vs[0].name:' del sistema'),''));
+  vs.forEach(v=>$('voiceID').add(new Option(v.name+' · '+v.lang,v.voiceURI)));
+  $('voiceID').value=vs.some(v=>v.voiceURI===prefs.voiceID)?prefs.voiceID:'';
+ }
+ options();
+ for(let k of ['voice','dichos','fx','voiceID']){
+  if(k!=='voiceID')$(k).checked=prefs[k];
+  $(k).onchange=()=>{prefs[k]=k==='voiceID'?$(k).value:$(k).checked;silence();save();soundIcon()}
+ }
+ $('vol').value=prefs.volume;$('vol').oninput=()=>{prefs.volume=+$('vol').value;save();soundIcon();initAudio()};
+ $('test').onclick=()=>{initAudio();bell(880);bell(1318.51,.13);say(22,true);$('testResult').textContent=prefs.volume?'Prueba de voz del número 22.':'Sube el volumen para oír la prueba.'};
+ if(synth)synth.onvoiceschanged=options;
+}
+function soundIcon(){$('audio').innerHTML=ico((prefs.voice||prefs.fx)&&prefs.volume?'sound':'mute')}
+$('audio').onclick=sound;
+$('grid').innerHTML=balls.map(n=>'<div class="cell">'+n+'</div>').join('');
+const cells=[...$('grid').children];
+function paint(){
+ const last=list.at(-1),done=list.length===90;
+ $('number').textContent=last||'?';$('number').classList.toggle('empty',!last);
+ $('counter').textContent=list.length+' / 90';
+ $('progress').style.width=(100*list.length/90)+'%';
+ $('status').textContent=done?'Sorteo completo':'Número actual';
+ $('draw').querySelector('span').textContent=done?'Fin del sorteo':timer?'Pausar':'Sacar número';
+ $('draw').querySelector('svg').outerHTML=ico(timer?'pause':'shuffle');
+ $('draw').disabled=done;$('repeat').disabled=$('undo').disabled=!last;
+ $('auto').disabled=done;$('auto').classList.toggle('live',!!timer);
+ $('auto').innerHTML=ico(timer?'pause':'play')+(timer?'Pausar · '+prefs.seconds+' s':'Automático');
+ cells.forEach((cell,i)=>{
+  let n=i+1,hit=list.includes(n);
+  cell.className='cell'+(last===n?' hit latest':hit?' hit':'');
+  cell.setAttribute('aria-label',n+(last===n?' último cantado':hit?' cantado':' disponible'))
+ });
+ $('last').innerHTML=Array.from({length:5},(_,i)=>{
+  let n=list.at(-i-1);return '<span class="mini '+(!n?'blank':i===0?'latest':'')+'">'+(n||'–')+'</span>'
+ }).join('');
+ soundIcon()
+}
+function pause(){
+ if(timer){clearInterval(timer);timer=0;paint()}
+}
+function draw(){
+ if(busy||modal.open||list.length>=90)return;
+ $('toast').hidden=true;silence();initAudio();
+ const initial=list.slice(),n=next(list);busy=true;roll();
+ $('ornament').classList.add('spin');
+ setTimeout(()=>{
+  if(initial.join()!==list.join()||!current())return;
+  list.push(n);backup=null;save();if(list.length===90)pause();
+  paint();say(n);if(!stored)notice('No hay almacenamiento local. Mantén abierta la pestaña.')
+ },motion.matches?0:385);
+ setTimeout(()=>{$('ornament').classList.remove('spin');busy=false},900)
+}
+function manual(){if(timer)pause();else draw()}
+function repeat(){if(!list.length||busy)return;pause();initAudio();bell(880,0,.06);say(list.at(-1),true);if(!prefs.volume)notice('Volumen en cero. Revisa Sonido y voz.')}
+$('draw').onclick=manual;$('repeat').onclick=repeat;
+$('auto').onclick=()=>{
+ if(timer)return pause();
+ openBox('Sorteo automático','<label>Segundos entre números<input type="number" min="5" max="120" step="1" required id="interval"></label><p>El primer número saldrá al comenzar. Pulsa Espacio o Pausar para detener el sorteo. También se pausa al abrir un menú o cambiar de pestaña.</p><button class="primary" id="start">Comenzar</button>');
+ $('interval').value=prefs.seconds;
+ $('start').onclick=()=>{
+  if(!$('interval').reportValidity())return;
+  prefs.seconds=+$('interval').value;save();modal.close();timer=setInterval(draw,prefs.seconds*1000);paint();draw()
+ }
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('keydown',e=>{
+ if(modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)manual()}
+ if(e.key.toLowerCase()==='r'&&!e.repeat)repeat();
+ if(e.key==='Escape')pause()
+});
+function modify(newList,description){
+ if(!current())return;
+ pause();silence();backup=list.slice();list=newList;record(description);save();paint();modal.close();notice(description,true)
+}
+function restoreLast(){
+ if(backup===null||busy||!current())return;
+ pause();silence();list=backup;backup=null;record('Se restauró el estado anterior');save();paint();modal.close();notice('Partida restaurada')
+}
+function correction(index=list.length-1){
+ const adding=index===list.length||index<0;index=adding?list.length:index;
+ openBox('Corregir sorteo','<label>Canto que quieres modificar<select id="pos"></select></label><label>'+(adding?'Número omitido':'Número correcto')+'<input type="number" inputmode="numeric" id="replace" min="1" max="90" required placeholder="Del 1 al 90"></label><p id="problem" class="error"></p><div class="split">'+(!adding?'<button id="remove">Retirar el '+list[index]+'</button>':'')+'<button class="primary" id="apply">'+(adding?'Agregar al final':'Reemplazar')+'</button></div><small>Los cambios quedan registrados en el historial. Puedes restaurar el estado anterior hasta el próximo cambio o sorteo.</small>');
+ list.forEach((n,i)=>$('pos').add(new Option('N.º '+(i+1)+' · Número '+n+(i===list.length-1?' (último)':''),i)));
+ if(list.length<90)$('pos').add(new Option('Agregar un número omitido',list.length));
+ $('pos').value=index;
+ $('pos').onchange=()=>correction(+$('pos').value);
+ $('apply').onclick=()=>{
+  const n=+$('replace').value;
+  if(!$('replace').reportValidity())return;
+  let b=change(list,index,n);
+  if(!b||n===list[index]){$('problem').textContent='El '+n+' ya está en el tablero. Elige un número disponible.';return}
+  let msg=adding?'Se agregó el '+n:'Canto '+(index+1)+' · Se cambió el '+list[index]+' por el '+n;
+  modify(b,msg);initAudio();setTimeout(()=>{if(!modal.open&&list[index]===n&&!busy)say(n,false,'Corrección. ')},240)
+ };
+ if(!adding)$('remove').onclick=()=>removeAt(index)
+}
+function removeAt(i){
+ let n=list[i];
+ openBox('¿Retirar el '+n+'?','<p>El número volverá a la tómbola y podrá salir nuevamente. Se conservarán los demás cantos en orden.</p><div class="split"><button id="cancel">Cancelar</button><button id="yes" class="danger">Retirar el '+n+'</button></div>');
+ $('cancel').onclick=()=>modal.close();$('yes').onclick=()=>modify(change(list,i,null),'Se retiró el '+n+' del canto '+(i+1))
+}
+$('edit').onclick=()=>correction();$('undo').onclick=()=>removeAt(list.length-1);
+$('log').onclick=()=>{
+ openBox('Historial de la partida',(list.length?'<p>Del primero al último. Selecciona un canto para corregirlo.</p><div id="history"></div>':'<p>Aún no hay números cantados.</p>')+(backup!==null?'<button id="back">Restaurar antes del último cambio</button>':'')+'<details><summary>Registro de cambios ('+events.length+')</summary><div id="changes"></div></details>');
+ list.forEach((n,i)=>{let b=document.createElement('button');b.innerHTML='<small>#'+(i+1)+'</small>'+n;b.onclick=()=>correction(i);$('history').append(b)});
+ if($('back'))$('back').onclick=restoreLast;
+ events.slice().reverse().forEach(e=>{let p=document.createElement('p');p.textContent=e;$('changes').append(p)})
+};
+$('new').onclick=()=>{
+ openBox('¿Nueva partida?','<p>Volverán las 90 bolillas a la tómbola. Podrás recuperar la partida actual desde Historial hasta que salga el primer número.</p><div class="split"><button id="cancel">Cancelar</button><button class="danger" id="restart">Nueva partida</button></div>');
+ $('cancel').onclick=()=>modal.close();$('restart').onclick=()=>{if(list.length)modify([],'Nueva partida lista');else modal.close()}
+};
+$('check').onclick=()=>{
+ openBox('Revisar cartón','<label>Premio<select id="kind"><option value="5">Línea · 5 números</option><option value="15">¡Lota! · 15 números</option></select></label><label id="tip" for="entries">Escribe los 5 números de la misma fila</label><textarea id="entries" rows="3" placeholder="Ejemplo: 4 17 36 58 83"></textarea><p id="result"></p><button class="primary" id="validate">Comprobar números</button><button hidden class="primary" id="win">Celebrar</button><small>Comprueba también el cartón físico. Esta revisión solo compara los números ingresados con el tablero.</small>');
+ const reset=()=>{$('result').textContent='';$('win').hidden=true;$('validate').hidden=false};
+ $('kind').onchange=()=>{reset();$('tip').textContent=+$('kind').value===5?'Escribe los 5 números de la misma fila':'Escribe los 15 números del cartón';$('entries').placeholder='Separa los números con espacios o comas'};
+ $('entries').oninput=reset;
+ $('validate').onclick=()=>{
+  let count=+$('kind').value,err=verify($('entries').value,count,list);
+  $('result').textContent=err||'¡Coinciden los '+count+' números! Confirma el cartón antes de celebrar.';
+  $('result').className=err?'error':'good';
+  $('win').hidden=!!err;$('validate').hidden=!err
+ };
+ $('win').onclick=()=>celebrate(+$('kind').value===5)
+};
+function celebrate(line){
+ const word=line?'¡Línea!':'¡Lota!';
+ openBox('Premio confirmado','<div id="celebrate">'+ico('trophy')+'<h2>'+word+'</h2><p>¡Felicitaciones y feliz Navidad!</p></div><button id="continue" class="primary">Volver al tablero</button>');
+ $('continue').onclick=()=>modal.close();initAudio();fanfare();
+ setTimeout(()=>{if($('celebrate'))say(word+' ¡Felicitaciones!')},1100);
+ if(motion.matches)return;
+ const canvas=document.createElement('canvas');canvas.id='confetti';modal.append(canvas);
+ let w=modal.clientWidth,h=modal.clientHeight,c=fit(canvas,w,h);
+ let parts=Array.from({length:110},()=>[Math.random()*w,Math.random()*-h*2,1+Math.random()*2,Math.random()*6,['#c52d3f','#047657','#ffc349','#63b0ad'][pick(4)]]);
+ function frame(){if(!canvas.isConnected)return;c.clearRect(0,0,w,h);
+  for(let p of parts){p[1]+=p[2];p[3]+=.08;c.save();c.translate(p[0]+10*Math.sin(p[3]),p[1]);c.rotate(p[3]);c.fillStyle=p[4];c.fillRect(-2,-5,5,9);c.restore()}
+  if(parts.some(p=>p[1]<h+10))requestAnimationFrame(frame);else canvas.remove()
+ }frame()
+}
+$('cards').onclick=()=>{
+ openBox('Cartones para imprimir','<p>Cada cartón tiene tres filas de cinco números. Imprime hasta cuatro cartones por hoja A4 o guárdalos en PDF.</p><label>Cantidad de cartones<input id="qty" required type="number" min="1" max="500" value="12"></label><label>Numerar desde<input id="first" required type="number" min="1" max="99999" value="1"></label><button class="primary" id="print">Generar e imprimir</button><small>Cada lote se genera al azar. Guarda el PDF si necesitas reimprimir los mismos cartones.</small>');
+ $('print').onclick=()=>{
+  if(!$('qty').reportValidity()||!$('first').reportValidity())return;
+  const count=+$('qty').value,start=+$('first').value,seen=new Set();
+  let html='';
+  while(seen.size<count){
+   const rows=card(),id=rows.flat().filter(Boolean).sort((a,b)=>a-b).join('-');
+   if(seen.has(id))continue;
+   let number=String(start+seen.size).padStart(3,'0');seen.add(id);
+   html+='<section class="ticket"><div><span>UVM · Lota Navideña</span><span>Cartón N.º '+number+'</span></div><table>'+rows.map(row=>'<tr>'+row.map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('')+'</table></section>'
+  }
+  $('paper').innerHTML=html;modal.close();requestAnimationFrame(()=>requestAnimationFrame(()=>window.print()))
+ }
+};
+window.addEventListener('afterprint',()=>$('paper').replaceChildren());
+$('help').onclick=()=>{
+ openBox('Cómo jugar','<p><b>1. Reparte los cartones.</b> Usa tus cartones del 1 al 90 o imprímelos en Cartones. Proyecta esta pantalla desde un solo equipo.</p><p><b>2. Canta los números.</b> Pulsa Espacio para sacar una bolilla y R para repetirla en voz alta. En Automático, Espacio pone en pausa. En el tablero, el rojo indica el último canto y el verde los anteriores.</p><p><b>3. Comprueba el premio.</b> Para línea, busca cinco números en una misma fila. Para lota, los quince del cartón. Usa Revisar cartón y confirma antes de celebrar.</p><p><b>¿Hubo un error?</b> Deshacer retira el último número. En Corregir puedes reemplazar, retirar o agregar un canto. Historial permite restaurar el último cambio antes de otro sorteo.</p><button id="configure">Sonido y voz</button><small>'+(stored?'Se guarda la partida en este navegador. Cada equipo juega por separado.':'El almacenamiento local está bloqueado. Si cierras esta página, perderás la partida.')+'</small>');
+ $('configure').onclick=sound
+};
+$('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{notice('Usa el modo de pantalla completa de tu navegador.')}
+};
+document.addEventListener('fullscreenchange',()=>{
+ let full=!!document.fullscreenElement;$('full').innerHTML=ico(full?'exit':'full');$('full').title=full?'Salir de pantalla completa':'Pantalla completa';$('full').setAttribute('aria-label',$('full').title)
+});
+document.addEventListener('click',e=>{
+ if(busy&&e.target.closest('button')&&!['full','auto','draw'].includes(e.target.closest('button').id)){
+  e.preventDefault();e.stopPropagation()
+ }
+},true);
+window.addEventListener('storage',e=>{
+ if(e.key===key&&e.newValue)current()
+});
+function syncState(data){
+  if(valid(data.list)){pause();silence();modal.close();list=data.list;backup=valid(data.backup)?data.backup:null;events=Array.isArray(data.events)?data.events.filter(v=>typeof v==='string'):[];paint();notice('Partida actualizada desde otra pestaña.')}
+}
+paint();
+</script>
+</body>
+</html>
